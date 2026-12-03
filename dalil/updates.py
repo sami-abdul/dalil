@@ -559,6 +559,9 @@ class Updater:
             if swapped:
                 for c in changes:
                     if c.change in ("added", "changed", "removed"):
+                        if c.change == "removed":  # nothing to show for it any more
+                            state.setdefault("documents", {}).pop(c.doc_id, None)
+                            continue
                         state.setdefault("documents", {})[c.doc_id] = at
                 state["last_change"] = at
                 state["last_failure"] = ""
